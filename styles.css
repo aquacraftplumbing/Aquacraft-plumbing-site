@@ -75,6 +75,19 @@ a:hover { color: var(--red); }
   border-radius: 4px;
 }
 
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: var(--white);
+  background: var(--navy);
+}
+
+.skip-link:focus { top: 12px; }
+
 /* ---------- Layout helpers ---------- */
 .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
 
@@ -536,6 +549,7 @@ a:hover { color: var(--red); }
 .contact-form select:focus,
 .contact-form textarea:focus { outline: 3px solid rgba(59,143,212,.2); border-color: var(--blue); }
 .form-note { margin: 12px 0 0; color: var(--ink-soft); font-size: .82rem; }
+.form-note a { text-decoration: underline; text-underline-offset: 2px; }
 .form-honeypot { position: absolute; left: -9999px; }
 .thank-you-section { min-height: 62vh; display: grid; align-items: center; background: var(--off-white); }
 .thank-you-card { max-width: 760px; margin: 0 auto; padding: clamp(34px, 7vw, 70px); text-align: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
@@ -977,3 +991,7 @@ a.rating-banner:hover, a.rating-banner:focus-visible {
 .quote .gmark-corner { position: absolute; top: 22px; right: 22px; width: 26px; height: 26px; opacity: .9; }
 .quote blockquote { font-size: 1.05rem; line-height: 1.6; }
 .reviews-more { text-align: center; margin-top: 8px; }
+.review-disclosure { max-width: 760px; margin: 20px auto 0; color: var(--ink-soft); font-size: .88rem; text-align: center; }
+.legal-callout { margin: 30px 0; padding: 24px; border-left: 4px solid var(--red); border-radius: 0 12px 12px 0; background: #fff4f2; }
+.legal-callout h2 { margin-top: 0; }
+.legal-callout p:last-child { margin-bottom: 0; }

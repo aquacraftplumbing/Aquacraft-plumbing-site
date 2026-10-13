@@ -23,12 +23,21 @@
   function getChoice() {
     try { return window.localStorage.getItem(storageKey); } catch (error) { return null; }
   }
+  function globalPrivacyControlEnabled() {
+    return window.navigator && window.navigator.globalPrivacyControl === true;
+  }
   function showAnalyticsChoice() {
     if (document.querySelector(".analytics-choice")) return;
     var panel = document.createElement("aside");
     panel.className = "analytics-choice";
     panel.setAttribute("aria-label", "Analytics preferences");
-    panel.innerHTML = '<div><strong>Optional website analytics</strong><p>With your permission, we use Google Analytics to understand visits and contact-button use. <a href="privacy.html">Privacy details</a></p></div><div class="analytics-actions"><button class="btn btn-ghost" type="button" data-analytics-decline>Decline</button><button class="btn btn-primary" type="button" data-analytics-accept>Accept</button></div>';
+    if (globalPrivacyControlEnabled()) {
+      panel.innerHTML = '<div><strong>Optional analytics are off</strong><p>Your browser is sending a Global Privacy Control signal, so Google Analytics will remain disabled. <a href="/privacy">Privacy details</a></p></div><div class="analytics-actions"><button class="btn btn-ghost" type="button" data-analytics-close>Close</button></div>';
+      document.body.appendChild(panel);
+      panel.querySelector("[data-analytics-close]").addEventListener("click", function () { panel.remove(); });
+      return;
+    }
+    panel.innerHTML = '<div><strong>Optional website analytics</strong><p>With your permission, we use Google Analytics to understand visits and contact-button use. <a href="/privacy">Privacy details</a></p></div><div class="analytics-actions"><button class="btn btn-ghost" type="button" data-analytics-decline>Decline</button><button class="btn btn-primary" type="button" data-analytics-accept>Accept</button></div>';
     document.body.appendChild(panel);
     panel.querySelector("[data-analytics-accept]").addEventListener("click", function () {
       saveChoice("accepted"); panel.remove(); loadAnalytics();
@@ -39,7 +48,8 @@
   }
 
   window.aquacraftShowAnalyticsChoice = showAnalyticsChoice;
-  if (getChoice() === "accepted") loadAnalytics();
+  if (globalPrivacyControlEnabled()) saveChoice("declined");
+  else if (getChoice() === "accepted") loadAnalytics();
   else if (getChoice() !== "declined") showAnalyticsChoice();
 
   document.addEventListener("click", function (event) {
@@ -122,6 +132,8 @@
       sendEvent("phone_call_click", { link_location: link.closest("header") ? "header" : link.closest(".mobile-bar") ? "mobile_bar" : "page" });
     } else if (href.indexOf("sms:") === 0) {
       sendEvent("text_message_click", { link_location: link.closest(".mobile-bar") ? "mobile_bar" : "page" });
+    } else if (href.indexOf("g.page/r/CQpnkumBwGImEBM/review") !== -1) {
+      sendEvent("review_link_click", { link_location: "thank_you_page" });
     }
   });
 
