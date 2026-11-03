@@ -175,7 +175,7 @@
     "drain-cleaning": [
       ["What types of drains do you clean?", "We clear sinks, tubs, showers, floor drains, and main drain lines in residential and light commercial properties."],
       ["What can recurring clogs mean?", "Recurring clogs may point to buildup or a larger drain-line issue. We assess the symptoms and explain the appropriate next step."],
-      ["Do you offer urgent drain service?", "Call or text 707-757-3838 to describe the problem. Same-day and emergency assistance is subject to availability."]
+      ["Do you offer urgent drain service?", "Call or text 707-757-3838 to describe the problem. Same-day and urgent assistance is subject to availability."]
     ],
     "water-heaters": [
       ["Do you work on tank and tankless water heaters?", "Yes. We repair, service, and install both traditional tank and tankless water heaters."],
@@ -190,7 +190,7 @@
     "leak-repair": [
       ["What are common signs of a water leak?", "Visible water, damp areas, the sound of running water, or unexplained water use can be signs of a leak."],
       ["Can plumbing leaks be hidden?", "Yes. Leaks can occur behind walls or under floors. We evaluate the signs and work to identify the source."],
-      ["What should I do for an urgent leak?", "If you know how and can do so safely, shut off the water, then call or text 707-757-3838. Same-day and emergency assistance is subject to availability."]
+      ["What should I do for an urgent leak?", "If you know how and can do so safely, shut off the water, then call or text 707-757-3838. Same-day and urgent assistance is subject to availability."]
     ],
     "sewer-services": [
       ["What are signs of a sewer-line problem?", "Recurring backups, several slow drains, or wastewater odors may indicate a sewer-line problem."],
@@ -206,7 +206,8 @@
 
   var items = pages[key];
   var cta = document.querySelector("main .cta-band");
-  if (!items || !cta) return;
+  var existingFaq = document.querySelector("main .service-faq");
+  if (!items || !cta || existingFaq) return;
 
   var section = document.createElement("section");
   section.className = "section service-faq";
