@@ -140,23 +140,33 @@
   var sourceInput = document.querySelector("[data-source-page]");
   if (sourceInput) sourceInput.value = document.referrer || window.location.pathname;
 
+  var pendingRequestKey = "aquacraft_pending_service_request";
   var requestForm = document.querySelector('form[name="service-request"]');
   if (requestForm) {
     requestForm.addEventListener("submit", function () {
       var service = requestForm.querySelector('[name="service"]');
       var selectedService = service && service.value ? service.value : "Not selected";
-      try { window.sessionStorage.setItem("aquacraft_requested_service", selectedService); } catch (error) {}
+      try {
+        window.sessionStorage.setItem(pendingRequestKey, JSON.stringify({
+          service: selectedService,
+          expiresAt: Date.now() + 5 * 60 * 1000
+        }));
+      } catch (error) {}
       sendEvent("service_request_submit", { service: selectedService });
     });
   }
 
   if (window.location.pathname.replace(/\.html$/, "") === "/thank-you") {
-    var requestedService = "Not selected";
+    // An ordinary visit to this page should not count as a form lead.
+    var pendingRequest;
     try {
-      requestedService = window.sessionStorage.getItem("aquacraft_requested_service") || requestedService;
-      window.sessionStorage.removeItem("aquacraft_requested_service");
+      var savedRequest = window.sessionStorage.getItem(pendingRequestKey);
+      window.sessionStorage.removeItem(pendingRequestKey);
+      if (savedRequest) pendingRequest = JSON.parse(savedRequest);
     } catch (error) {}
-    sendEvent("generate_lead", { service: requestedService, method: "netlify_form" });
+    if (pendingRequest && pendingRequest.expiresAt > Date.now()) {
+      sendEvent("generate_lead", { service: pendingRequest.service, method: "netlify_form" });
+    }
   }
 
   var trackedServicePages = ["/drain-cleaning", "/water-heaters", "/fixture-installation", "/leak-repair", "/sewer-services", "/backflow-services"];
