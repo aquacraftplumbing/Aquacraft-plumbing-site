@@ -427,9 +427,11 @@ a:hover { color: var(--red); }
 .cta-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 
 /* buttons inside the dark band/callout invert for contrast (still red on hover) */
-.cta-band .btn-primary, .callout .btn-primary { background: #fff; color: var(--navy); }
+.cta-band .btn-primary, .callout .btn-primary,
+.page-hero .hero-actions .btn-primary { background: #fff; color: var(--navy); }
 .cta-band .btn-primary:hover, .cta-band .btn-primary:focus-visible,
-.callout .btn-primary:hover, .callout .btn-primary:focus-visible { background: var(--red); color: #fff; }
+.callout .btn-primary:hover, .callout .btn-primary:focus-visible,
+.page-hero .hero-actions .btn-primary:hover, .page-hero .hero-actions .btn-primary:focus-visible { background: var(--red); color: #fff; }
 .cta-band .btn-ghost, .callout .btn-ghost { color: #fff; border-color: rgba(255,255,255,.6); }
 .cta-band .btn-ghost:hover, .cta-band .btn-ghost:focus-visible,
 .callout .btn-ghost:hover, .callout .btn-ghost:focus-visible { background: #fff; color: var(--navy); border-color: #fff; }
@@ -597,6 +599,7 @@ a:hover { color: var(--red); }
 .page-hero .breadcrumb { font-size: .85rem; color: var(--ink-soft); margin-bottom: 10px; letter-spacing: .02em; }
 .page-hero h1 { margin-bottom: .3em; }
 .page-hero p { max-width: 640px; font-size: 1.12rem; margin: 0; }
+.page-hero .hero-actions { margin: 1.4rem 0 0; }
 
 /* ---------- About story ---------- */
 .prose { max-width: 740px; }
